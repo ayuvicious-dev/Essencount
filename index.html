@@ -1602,7 +1602,25 @@ function debtPaySheet(src,id){
     <p class="err" id="formErr" role="alert"></p>
     <div class="actions"><button type="button" class="btn" data-act="close-sheet">Batal</button><button class="btn primary" type="submit">Simpan pembayaran</button></div></form>`);
   const sh=el.querySelector('.sheet');if(sh)sh.classList.add('sheet-fit');
+  /* default akun kas / bank = Seabank Ayu (tetap bisa diganti manual) */
+  const pb=el.querySelector('[data-cb=payCash]'),po=payCashOptions().find(o=>/^\s*seabank\s+ayu\s*$/i.test(o.l));
+  if(pb&&po)cbSet(pb,po.v,po.l);
 }
+/* klik 2x ikon bayar -> langsung lunasi sisa hutang dari Seabank Ayu (tanggal hari ini); otomatis hilang dari daftar */
+let _debtPayT=0;
+function debtPayNow(src,id){
+  const x=debtReminders().find(d=>d.src===src&&d.id===id);if(!x){toast('Pengingat tidak ditemukan');return}
+  const po=payCashOptions().find(o=>/^\s*seabank\s+ayu\s*$/i.test(o.l));
+  if(!po){toast('Akun Seabank Ayu tidak ditemukan');debtPaySheet(src,id);return}
+  const amt=x.rest,paid=x.paid+amt,a=src==='a',ops=[];
+  ops.push({t:'add',col:'journals',data:{kind:'general',date:today(),desc:'Bayar hutang'+(x.desc?': '+x.desc:' '+coaNameOnly(x.acc)),lines:[{acc:x.acc,side:'D',amt},{acc:po.v,side:'K',amt}],amount:amt,no:jNextNo(),ts:Date.now()}});
+  ops.push({t:'set',col:a?'assets':'journals',id,data:{debtPaid:paid,debtDone:true}});
+  commit(ops);toast('Hutang lunas');render(true);
+}
+document.addEventListener('dblclick',e=>{
+  const b=e.target.closest&&e.target.closest('.btn.debt-pay');if(!b)return;
+  e.preventDefault();clearTimeout(_debtPayT);debtPayNow(b.dataset.src,b.dataset.id);
+});
 function saveDebtPay(f){
   const err=m=>{$('#formErr',f).textContent=m},src=f.dataset.src,id=f.dataset.id;
   const x=debtReminders().find(d=>d.src===src&&d.id===id);if(!x)return err('Pengingat sudah tidak ada.');
@@ -5962,7 +5980,7 @@ const ACT={
   'new-expense':()=>{if(S.page!=='biaya')S.back=S.page;closeSheet();go('biaya')},
   'low-done':t=>{const x=S.items.find(i=>i.id===t.dataset.id);if(!x)return;x.lowDone=true;commit([{t:'set',col:'items',id:x.id,data:{lowDone:true}}]);toast('Dihapus dari daftar stok minimum');render(true)},
   'expiry-done':t=>{const x=S.journals.find(i=>i.id===t.dataset.id);if(!x)return;x.expiryDone=true;commit([{t:'set',col:'journals',id:x.id,data:{expiryDone:true}}]);toast('Dihapus dari daftar reminder');render(true)},
-  'debt-pay':t=>debtPaySheet(t.dataset.src,t.dataset.id),
+  'debt-pay':t=>{clearTimeout(_debtPayT);const sr=t.dataset.src,i=t.dataset.id;_debtPayT=setTimeout(()=>debtPaySheet(sr,i),280)},
   'debt-done':t=>{const a=t.dataset.src==='a',arr=a?S.assets:S.journals,x=arr.find(i=>i.id===t.dataset.id);if(!x)return;x.debtDone=true;commit([{t:'set',col:a?'assets':'journals',id:x.id,data:{debtDone:true}}]);toast('Pengingat hutang ditandai sudah dibayar');render(true)},
   'prepaid-done':t=>{const x=S.journals.find(i=>i.id===t.dataset.id);if(!x)return;x.prepaidDone=true;commit([{t:'set',col:'journals',id:x.id,data:{prepaidDone:true}}]);toast('Dihapus dari daftar reminder');render(true)},
   'edit-expense':t=>{const x=S.journals.find(i=>i.id===t.dataset.id&&i.kind==='expense');if(x)journalForm(x)},
