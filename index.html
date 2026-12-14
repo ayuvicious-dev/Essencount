@@ -405,6 +405,16 @@ small{font-size:calc(12.5px*var(--fs));color:var(--muted)}
 .fr-chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
 .fr-chip input{width:16px;height:16px;margin:0;accent-color:var(--primary)}
 @media(max-width:600px){.fr-top{grid-template-columns:1fr}}
+/* Laporan Lengkap di HP: tanggal Neraca dan periode dalam satu baris */
+@media(max-width:600px){
+.fr-top.fr-row{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px;align-items:end}
+.fr-row .f{min-width:0}
+.fr-row .dtx,.fr-row select{box-sizing:border-box;width:100%;min-width:0;height:48px;margin:0;font-size:16px}
+.fr-row .f .dtx{padding-left:10px;padding-right:36px}
+.fr-row .date-wrap .date-btn{width:32px;right:2px}
+.fr-row .date-wrap .date-native{width:32px;right:2px}
+.fr-row select{padding-left:10px;padding-right:24px;text-overflow:ellipsis}
+}
 
 /* Cover custom (Laporan Lengkap) */
 .fr-cover{margin-top:16px}
@@ -951,6 +961,53 @@ form[data-form=recipe] .rc-ing h3{font-size:calc(14px*var(--fs))}
   .bs-2 .bs-col .bs-grp:last-of-type{margin-bottom:12px}
   .bs-2 .bs-row .nm{min-width:0;overflow-wrap:anywhere}
   .bs-2 .bs-sub{padding-left:22px}
+}
+/* Neraca di HP: periode, tanggal neraca, unduh PDF (ikon saja) dalam satu baris */
+@media (max-width:640px){
+.bs-filter.bs-nr.bs-nr{flex-direction:row;flex-wrap:nowrap;align-items:flex-end;gap:8px}
+.bs-filter.bs-nr .bs-sel,.bs-filter.bs-nr .bs-date{flex:1 1 0;width:auto;min-width:0;max-width:none;margin-bottom:0}
+.bs-filter.bs-nr select,.bs-filter.bs-nr input[type=date]{box-sizing:border-box;display:block;width:100%;min-width:0;max-width:100%;height:48px;margin:0;font-size:16px}
+.bs-filter.bs-nr select{padding-left:10px;padding-right:24px;text-overflow:ellipsis}
+.bs-filter.bs-nr input[type=date]{-webkit-appearance:none;appearance:none;padding:0 6px;line-height:45px;text-align:center}
+.bs-filter.bs-nr .bs-date{flex-grow:1.2}
+.bs-filter.bs-nr input[type=date]{position:relative}
+.bs-filter.bs-nr input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;opacity:0}
+.bs-filter.bs-nr input[type=date]::-webkit-date-and-time-value{margin:0;text-align:center}
+.bs-filter.bs-nr .bs-dl{flex:0 0 48px;width:48px;height:48px;min-height:0;padding:0;margin:0;align-self:flex-end;justify-content:center}
+.bs-filter.bs-nr .bs-dl-tx{display:none}
+}
+/* Buku Besar di HP: periode, akun, unduh PDF (ikon saja) dalam satu baris; tanggal Custom di baris bawahnya */
+@media (max-width:640px){
+.bs-filter.gl-filter.gl-filter{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:8px}
+.bs-filter.gl-filter .bs-sel,.bs-filter.gl-filter .gl-acc{flex:1 1 0;width:auto;min-width:0;max-width:none;margin-bottom:0}
+.bs-filter.gl-filter .gl-acc{flex-grow:1.4}
+.bs-filter.gl-filter select{box-sizing:border-box;width:100%;min-width:0;height:48px;margin:0;padding-left:10px;padding-right:24px;font-size:16px;text-overflow:ellipsis}
+.bs-filter.gl-filter .gl-pdf{flex:0 0 48px;width:48px;height:48px;min-height:0;padding:0;margin:0;align-self:flex-end;justify-content:center}
+.bs-filter.gl-filter .bs-dl-tx{display:none}
+.bs-filter.gl-filter::after{content:"";order:1;flex:0 0 100%;height:0;margin-top:-8px}
+.bs-filter.gl-filter .bs-date{order:2;flex:1 1 calc(50% - 4px);min-width:0;max-width:none;margin-bottom:0}
+.bs-filter.gl-filter input[type=date]{-webkit-appearance:none;appearance:none;box-sizing:border-box;display:block;width:100%;min-width:0;height:48px;margin:0;padding:0 6px;font-size:16px;line-height:45px;text-align:center}
+.bs-filter.gl-filter input[type=date]::-webkit-date-and-time-value{margin:0;text-align:center}
+}
+/* Arus Kas di HP: periode dan unduh PDF (ikon saja) dalam satu baris */
+@media (max-width:640px){
+.bs-filter.cf-filter.cf-filter{flex-direction:row;flex-wrap:nowrap;align-items:flex-end;gap:8px}
+.bs-filter.cf-filter .bs-sel{flex:1 1 0;width:auto;min-width:0;max-width:none;margin-bottom:0}
+.bs-filter.cf-filter select{box-sizing:border-box;width:100%;min-width:0;height:48px;margin:0;font-size:16px}
+.bs-filter.cf-filter .gl-pdf{flex:0 0 48px;width:48px;height:48px;min-height:0;padding:0;margin:0;align-self:flex-end;justify-content:center}
+.bs-filter.cf-filter .bs-dl-tx{display:none}
+}
+/* Perubahan Modal di HP: periode dan unduh PDF (ikon saja) dalam satu baris; tanggal Custom di baris bawahnya */
+@media (max-width:640px){
+.bs-filter.pm-filter.pm-filter{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:8px}
+.bs-filter.pm-filter .bs-sel{flex:1 1 0;width:auto;min-width:0;max-width:none;margin-bottom:0}
+.bs-filter.pm-filter select{box-sizing:border-box;width:100%;min-width:0;height:48px;margin:0;font-size:16px}
+.bs-filter.pm-filter .gl-pdf{flex:0 0 48px;width:48px;height:48px;min-height:0;padding:0;margin:0;align-self:flex-end;justify-content:center}
+.bs-filter.pm-filter .bs-dl-tx{display:none}
+.bs-filter.pm-filter::after{content:"";order:1;flex:0 0 100%;height:0;margin-top:-8px}
+.bs-filter.pm-filter .bs-date{order:2;flex:1 1 calc(50% - 4px);min-width:0;max-width:none;margin-bottom:0}
+.bs-filter.pm-filter input[type=date]{-webkit-appearance:none;appearance:none;box-sizing:border-box;display:block;width:100%;min-width:0;height:48px;margin:0;padding:0 6px;font-size:16px;line-height:45px;text-align:center}
+.bs-filter.pm-filter input[type=date]::-webkit-date-and-time-value{margin:0;text-align:center}
 }
 @media print{.bs-per,.bs-date{display:none!important}}
 /* layar stabil saat mengetik di HP: tanpa auto zoom in/out */
@@ -1592,6 +1649,11 @@ function payCashOptions(){
   const k=A.filter(a=>a.cat==='AL'&&/kas|bank|wallet|dompet|giro/i.test(a.name)),L=k.length?k:A.filter(a=>a.cat==='AL'),seen=new Set();
   return L.filter(a=>!seen.has(a.code)&&seen.add(a.code)).map(a=>({v:a.code,l:a.name}));
 }
+/* akun kredit default mengikuti jenis hutang: Hutang Ayu -> Bank BCA Ayu; Hutang Shopeepaylater & lainnya -> Seabank Ayu */
+function debtCashDefault(acc){
+  const bca=/^\s*h?utang\s+ayu\b/i.test(coaNameOnly(acc)),re=bca?/^\s*(bank\s+)?bca\s+ayu\s*$/i:/^\s*(bank\s+)?seabank\s+ayu\s*$/i;
+  return{name:bca?'Bank BCA Ayu':'Seabank Ayu',opt:payCashOptions().find(o=>re.test(o.l))};
+}
 function debtPaySheet(src,id){
   const x=debtReminders().find(d=>d.src===src&&d.id===id);if(!x){toast('Pengingat tidak ditemukan');return}
   const el=openSheet('Bayar hutang',`<form class="compact" data-form="debtpay" data-src="${esc(src)}" data-id="${esc(id)}" novalidate>
@@ -1602,16 +1664,16 @@ function debtPaySheet(src,id){
     <p class="err" id="formErr" role="alert"></p>
     <div class="actions"><button type="button" class="btn" data-act="close-sheet">Batal</button><button class="btn primary" type="submit">Simpan pembayaran</button></div></form>`);
   const sh=el.querySelector('.sheet');if(sh)sh.classList.add('sheet-fit');
-  /* default akun kas / bank = Seabank Ayu (tetap bisa diganti manual) */
-  const pb=el.querySelector('[data-cb=payCash]'),po=payCashOptions().find(o=>/^\s*seabank\s+ayu\s*$/i.test(o.l));
+  /* default akun kas / bank sesuai jenis hutang (tetap bisa diganti manual) */
+  const pb=el.querySelector('[data-cb=payCash]'),po=debtCashDefault(x.acc).opt;
   if(pb&&po)cbSet(pb,po.v,po.l);
 }
-/* klik 2x ikon bayar -> langsung lunasi sisa hutang dari Seabank Ayu (tanggal hari ini); otomatis hilang dari daftar */
+/* klik 2x ikon bayar -> langsung lunasi sisa hutang dari akun default sesuai jenis hutang (tanggal hari ini); otomatis hilang dari daftar */
 let _debtPayT=0;
 function debtPayNow(src,id){
   const x=debtReminders().find(d=>d.src===src&&d.id===id);if(!x){toast('Pengingat tidak ditemukan');return}
-  const po=payCashOptions().find(o=>/^\s*seabank\s+ayu\s*$/i.test(o.l));
-  if(!po){toast('Akun Seabank Ayu tidak ditemukan');debtPaySheet(src,id);return}
+  const def=debtCashDefault(x.acc),po=def.opt;
+  if(!po){toast('Akun '+def.name+' tidak ditemukan');debtPaySheet(src,id);return}
   const amt=x.rest,paid=x.paid+amt,a=src==='a',ops=[];
   ops.push({t:'add',col:'journals',data:{kind:'general',date:today(),desc:'Bayar hutang'+(x.desc?': '+x.desc:' '+coaNameOnly(x.acc)),lines:[{acc:x.acc,side:'D',amt},{acc:po.v,side:'K',amt}],amount:amt,no:jNextNo(),ts:Date.now()}});
   ops.push({t:'set',col:a?'assets':'journals',id,data:{debtPaid:paid,debtDone:true}});
@@ -2375,9 +2437,9 @@ function bsSection(g,pref){
 }
 function neracaView(){
   const mode=S.bs.mode;
-  const filter=`<div class="bs-filter"><label class="f bs-sel"><span>Periode</span><select id="bsMode" aria-label="Filter periode neraca">${BS_PERIODS.map(([k,l])=>`<option value="${k}"${k===mode?' selected':''}>${l}</option>`).join('')}</select></label>`
+  const filter=`<div class="bs-filter bs-nr"><label class="f bs-sel"><span>Periode</span><select id="bsMode" aria-label="Filter periode neraca">${BS_PERIODS.map(([k,l])=>`<option value="${k}"${k===mode?' selected':''}>${l}</option>`).join('')}</select></label>`
     +(mode==='custom'?`<label class="f bs-date"><span>Tanggal neraca</span><input type="date" id="bsDate" max="${today()}" value="${esc(S.bs.date||today())}"></label>`:'')
-    +((S.accounts.length||S.assets.length)?`<button type="button" class="btn sm bs-dl" data-act="bs-pdf" title="Unduh neraca sebagai PDF">${ico('download',16)}Unduh PDF</button>`:'')+`</div>`;
+    +((S.accounts.length||S.assets.length)?`<button type="button" class="btn sm bs-dl" data-act="bs-pdf" title="Unduh neraca sebagai PDF" aria-label="Unduh PDF">${ico('download',18)}<span class="bs-dl-tx">Unduh PDF</span></button>`:'')+`</div>`;
   if(!S.accounts.length&&!S.assets.length)return `${filter}<section class="panel" role="tabpanel">${emptyBlock('layers','Belum ada COA','Neraca disusun dari Chart Of Account. Tambahkan atau impor akun di Setting terlebih dahulu.',`<button class="btn primary sm" data-act="nav" data-page="settings">Buka Setting</button>`)}</section>`;
   const r=bsCalc();bsPctBase=r.aset;const pos=sum(BS_ASET,g=>Math.max(0,r.groups[g.k].total)),pct=v=>pos?Math.round(Math.max(0,v)/pos*1000)/10:0;
   const note='';
@@ -3064,7 +3126,7 @@ function bukuBesarView(){
   if(!S.accounts.length&&!S.assets.length&&!S.journals.length)return `<section class="panel" role="tabpanel">${emptyBlock('book','Belum ada data','Buku besar disusun dari jurnal dan Chart Of Account. Catat transaksi atau impor jurnal terlebih dahulu.',`<button class="btn primary sm" data-act="nav" data-page="jurnal">Buka Jurnal</button>`)}</section>`;
   const filter=`<div class="bs-filter gl-filter"><label class="f bs-sel"><span>Periode</span><select id="glMode" aria-label="Filter periode buku besar">${GL_PERIODS.map(([k,l])=>`<option value="${k}"${k===mode?' selected':''}>${l}</option>`).join('')}</select></label>`
     +(mode==='custom'?`<label class="f bs-date"><span>Dari tanggal</span><input type="date" id="glFrom" max="${today()}" value="${esc(from)}"></label><label class="f bs-date"><span>Sampai tanggal</span><input type="date" id="glTo" max="${today()}" value="${esc(to)}"></label>`:'')
-    +`<label class="f bs-sel gl-acc"><span>Akun</span><select id="glAcc" aria-label="Pilih akun buku besar"><option value="">Semua akun</option>${accs.map(a=>`<option value="${esc(a.code)}"${a.code===S.gl.acc?' selected':''}>${esc(a.code)} · ${esc(a.name)}</option>`).join('')}</select></label><button type="button" class="btn sm bs-dl gl-pdf" data-act="gl-pdf" title="Unduh buku besar sebagai PDF">${ico('download',16)}Unduh PDF</button></div>`;
+    +`<label class="f bs-sel gl-acc"><span>Akun</span><select id="glAcc" aria-label="Pilih akun buku besar"><option value="">Semua akun</option>${accs.map(a=>`<option value="${esc(a.code)}"${a.code===S.gl.acc?' selected':''}>${esc(a.code)} · ${esc(a.name)}</option>`).join('')}</select></label><button type="button" class="btn sm bs-dl gl-pdf" data-act="gl-pdf" title="Unduh buku besar sebagai PDF" aria-label="Unduh PDF">${ico('download',18)}<span class="bs-dl-tx">Unduh PDF</span></button></div>`;
   return `${filter}<p class="pl-per" style="margin:0 0 14px">${from===to?esc(dmy(from)):esc(dmy(from))+' – '+esc(dmy(to))}</p>
   <section class="panel gl-panel" role="tabpanel"><div class="tools"><label class="search">${ico('search',18)}<input id="glSearch" type="search" placeholder="Cari transaksi atau akun" value="${esc(S.gl.q)}" autocomplete="off"></label></div><div id="glBody" style="margin-top:14px">${glBodyHTML()}</div></section>`;
 }
@@ -3182,7 +3244,7 @@ function cfDetailHTML(r,mon){
 }
 function arusKasView(){
   const [from,to]=cfRange(),mode=S.cf.mode;
-  const filter=`<div class="bs-filter"><label class="f bs-sel"><span>Periode</span><select id="cfMode" aria-label="Filter periode arus kas">${CF_PERIODS.map(([k,l])=>`<option value="${k}"${k===mode?' selected':''}>${l}</option>`).join('')}</select></label><button type="button" class="btn sm bs-dl gl-pdf" data-act="cf-pdf" title="Unduh arus kas sebagai PDF">${ico('download',16)}Unduh PDF</button></div><p class="pl-per" style="margin:0 0 14px">${from===to?esc(dmy(from)):esc(dmy(from))+' – '+esc(dmy(to))}</p>`;
+  const filter=`<div class="bs-filter cf-filter"><label class="f bs-sel"><span>Periode</span><select id="cfMode" aria-label="Filter periode arus kas">${CF_PERIODS.map(([k,l])=>`<option value="${k}"${k===mode?' selected':''}>${l}</option>`).join('')}</select></label><button type="button" class="btn sm bs-dl gl-pdf" data-act="cf-pdf" title="Unduh arus kas sebagai PDF" aria-label="Unduh PDF">${ico('download',18)}<span class="bs-dl-tx">Unduh PDF</span></button></div><p class="pl-per" style="margin:0 0 14px">${from===to?esc(dmy(from)):esc(dmy(from))+' – '+esc(dmy(to))}</p>`;
   if(!S.accounts.length&&!S.assets.length&&!S.journals.length)return `${filter}<section class="panel" role="tabpanel">${emptyBlock('swap','Belum ada data','Arus kas disusun dari jurnal dan Chart Of Account. Catat transaksi atau impor jurnal terlebih dahulu.',`<button class="btn primary sm" data-act="nav" data-page="jurnal">Buka Jurnal</button>`)}</section>`;
   const r=cfCalc(from,to),neg=v=>v<0?'neg':'';
   const row=(t,v,b)=>`<div class="pl-sumrow${b?' b':''}"><span>${t}</span><b class="num ${neg(v)}">${rp(v)}</b></div>`;
@@ -3240,9 +3302,9 @@ function pmRows(r){
 }
 function modalView(){
   const [from,to]=pmRange(),mode=S.pm.mode;
-  const filter=`<div class="bs-filter"><label class="f bs-sel"><span>Periode</span><select id="pmMode" aria-label="Filter periode perubahan modal">${PM_PERIODS.map(([k,l])=>`<option value="${k}"${k===mode?' selected':''}>${l}</option>`).join('')}</select></label>`
+  const filter=`<div class="bs-filter pm-filter"><label class="f bs-sel"><span>Periode</span><select id="pmMode" aria-label="Filter periode perubahan modal">${PM_PERIODS.map(([k,l])=>`<option value="${k}"${k===mode?' selected':''}>${l}</option>`).join('')}</select></label>`
     +(mode==='custom'?`<label class="f bs-date"><span>Dari tanggal</span><input type="date" id="pmFrom" max="${today()}" value="${esc(from)}"></label><label class="f bs-date"><span>Sampai tanggal</span><input type="date" id="pmTo" max="${today()}" value="${esc(to)}"></label>`:'')
-    +`<button type="button" class="btn sm bs-dl gl-pdf" data-act="pm-pdf" title="Unduh perubahan modal sebagai PDF">${ico('download',16)}Unduh PDF</button></div><p class="pl-per" style="margin:0 0 14px">${from===to?esc(dmy(from)):esc(dmy(from))+' – '+esc(dmy(to))}</p>`;
+    +`<button type="button" class="btn sm bs-dl gl-pdf" data-act="pm-pdf" title="Unduh perubahan modal sebagai PDF" aria-label="Unduh PDF">${ico('download',18)}<span class="bs-dl-tx">Unduh PDF</span></button></div><p class="pl-per" style="margin:0 0 14px">${from===to?esc(dmy(from)):esc(dmy(from))+' – '+esc(dmy(to))}</p>`;
   if(!S.accounts.length&&!S.assets.length&&!S.journals.length)return `${filter}<section class="panel" role="tabpanel">${emptyBlock('coins','Belum ada data','Perubahan modal disusun dari jurnal dan Chart Of Account. Catat transaksi atau impor jurnal terlebih dahulu.',`<button class="btn primary sm" data-act="nav" data-page="jurnal">Buka Jurnal</button>`)}</section>`;
   const r=pmCalc(from,to),neg=v=>v<0?'neg':'';
   const body=pmRows(r).map(o=>o.t==='sec'?`<div class="pm-sec">${esc(o.x)}</div>`:`<div class="pl-sumrow${o.t==='row'?'':' b'}${o.t==='row'?' pm-in':''}"><span>${esc(o.x)}</span><b class="num ${neg(o.v)}">${rp(o.v)}</b></div>`).join('');
@@ -3282,7 +3344,7 @@ function lengkapView(){
   const per=frState().per||'lastmonth';
   const chips=FR_ITEMS.map(([k,l])=>`<label class="fr-chip"><input type="checkbox" data-k="${k}"${frChk(k)?' checked':''}>${l}</label>`).join('');
   return `<div class="fr-wrap"><section class="panel fr-page" role="tabpanel"><div class="panel-head"><h2>Laporan Lengkap</h2></div>
-    <div class="fr-top"><div class="f"><span>Neraca — per tanggal</span><div class="date-wrap"><input class="dtx" data-fr-k="neraca" data-fr-f="d" inputmode="numeric" autocomplete="off" maxlength="10" aria-label="Neraca per tanggal (dd/mm/yyyy)" value="${esc(frVal('neraca','d'))}"><button type="button" class="date-btn" data-act="pick-date" aria-label="Pilih dari kalender">${ico('calendar',20)}</button><input type="date" class="date-native" value="${esc(parseDmy(frVal('neraca','d')))}" tabindex="-1" aria-hidden="true"></div></div>
+    <div class="fr-top fr-row"><div class="f"><span>Neraca — per tanggal</span><div class="date-wrap"><input class="dtx" data-fr-k="neraca" data-fr-f="d" inputmode="numeric" autocomplete="off" maxlength="10" aria-label="Neraca per tanggal (dd/mm/yyyy)" value="${esc(frVal('neraca','d'))}"><button type="button" class="date-btn" data-act="pick-date" aria-label="Pilih dari kalender">${ico('calendar',20)}</button><input type="date" class="date-native" value="${esc(parseDmy(frVal('neraca','d')))}" tabindex="-1" aria-hidden="true"></div></div>
     <label class="f"><span>Periode (selain Neraca)</span><select id="frPer" aria-label="Periode laporan">${FR_PER.map(([k,l])=>`<option value="${k}"${k===per?' selected':''}>${l}</option>`).join('')}</select></label></div>
     ${per==='custom'?`<div class="fr-top">${frDate('c','from','Dari tanggal')}${frDate('c','to','Sampai tanggal')}</div>`:''}
     <div class="fr-lbl">Bagian yang disertakan:</div><div class="fr-chips">${chips}</div>
