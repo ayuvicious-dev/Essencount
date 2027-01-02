@@ -633,11 +633,13 @@ form[data-form=debtpay] .f>span{font-size:calc(12px*var(--fs))}
   .tbl.tbl-m.rc-stbl tbody{display:table-row-group}
   .tbl.tbl-m.rc-stbl thead tr,.tbl.tbl-m.rc-stbl tbody tr{display:table-row;border:0;border-radius:0;padding:0;margin:0;overflow:visible}
   .tbl.tbl-m.rc-stbl thead th{display:table-cell;padding:8px 4px;text-align:left;white-space:normal;line-height:1.25}
-  .tbl.tbl-m.rc-stbl thead th:nth-child(2),.tbl.tbl-m.rc-stbl tbody td:nth-child(2){width:84px;text-align:center!important}
-  .tbl.tbl-m.rc-stbl thead th:nth-child(3),.tbl.tbl-m.rc-stbl tbody td:nth-child(3){width:44px;text-align:center!important}
+  .tbl.tbl-m.rc-stbl thead th:nth-child(3),.tbl.tbl-m.rc-stbl tbody td:nth-child(3){width:84px;text-align:center!important}
+  .tbl.tbl-m.rc-stbl thead th:nth-child(4),.tbl.tbl-m.rc-stbl tbody td:nth-child(4){width:44px;text-align:center!important}
   .tbl.tbl-m.rc-stbl tbody td{display:table-cell;padding:8px 4px;border-bottom:1px solid var(--line);text-align:left!important;vertical-align:middle}
+  .tbl.tbl-m.rc-stbl thead th:first-child,.tbl.tbl-m.rc-stbl tbody td:first-child{width:40px!important;padding-left:0;padding-right:0;text-align:center!important}
   .tbl.tbl-m.rc-stbl tbody td::before{display:none}
   .tbl.tbl-m.rc-stbl tbody tr td:last-child{border-bottom:1px solid var(--line)}
+  .tbl.tbl-m.rc-stbl input.rc-nomor{width:36px!important}
   .tbl.tbl-m.rc-stbl input.rc-st{width:100%!important;min-width:0!important;box-sizing:border-box}
   .tbl.tbl-m.rc-stbl td[colspan]{display:table-cell}
   .tbl-m tbody td.tbl-act{justify-content:flex-end;padding:4px 0}
@@ -727,17 +729,18 @@ form[data-form=debtpay] .f>span{font-size:calc(12px*var(--fs))}
 .mn-sub{display:flex;align-items:flex-start;gap:8px;padding:5px 0;cursor:pointer;line-height:1.4}
 .mn-sub input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--primary,#2563eb)}
 .mn-sub.done span{text-decoration:line-through;opacity:.55}
-.mn-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
-.mn-main{flex:1;min-width:0}
+.mn-row{display:grid;grid-template-columns:22px auto auto minmax(0,1fr) auto;grid-template-areas:"chk main main main del" ". qty unit badge badge";align-items:center;gap:8px 10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.mn-main{grid-area:main;min-width:0}
+.mn-row .icon-btn{grid-area:del}
 .mn-nm{overflow-wrap:anywhere}
 .mn-main small{display:block;margin-top:2px}
-.mn-chk{width:22px;height:22px;flex:none;accent-color:var(--primary,#2563eb);cursor:pointer}
+.mn-chk{grid-area:chk;width:22px;height:22px;flex:none;accent-color:var(--primary,#2563eb);cursor:pointer}
 .mn-chk:disabled{cursor:default}
 .mn-row.done .mn-nm{text-decoration:line-through;opacity:.55}
-.mn-qty{width:72px;height:38px;padding:0 8px;text-align:center;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--card,#fff);color:inherit}
+.mn-qty{grid-area:qty;width:72px;height:38px;padding:0 8px;text-align:center;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--card,#fff);color:inherit}
 .mn-qty:disabled{opacity:.6}
-.mn-u{font-size:calc(12.5px*var(--fs));color:var(--muted);min-width:34px}
-.mn-badge{font-size:calc(12px*var(--fs));font-weight:700;color:var(--primary-text);background:var(--primary-soft);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.mn-u{grid-area:unit;font-size:calc(12.5px*var(--fs));color:var(--muted);min-width:34px}
+.mn-badge{grid-area:badge;justify-self:end;font-size:calc(12px*var(--fs));font-weight:700;color:var(--primary-text);background:var(--primary-soft);border-radius:999px;padding:3px 10px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 @media print{
@@ -903,6 +906,12 @@ form[data-form=recipe] .rc-ing h3{font-size:calc(14px*var(--fs))}
 .rc-grid input{text-align:center}
 .rc-grid .money-wrap input{padding-right:44px!important}
 .inv-tbl{overflow:visible;margin:0}
+.panel.rc-page{background:transparent;border:0;padding:0}
+.rg-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 12px 4px;margin-top:16px}
+.rg-card .rg-title{margin:0 6px 8px;font-size:calc(15px*var(--fs))}
+.rg-card .tbl tbody tr:last-child td{border-bottom:0}
+.tbl.rg-tbl{table-layout:fixed;width:100%}
+.rg-tbl th:first-child,.rg-tbl td:first-child{width:32%}
 .inv-tbl .tbl th{position:sticky;top:calc(var(--top-h,56px) + var(--tabs-h,62px));z-index:7;background:var(--surface);box-shadow:0 1px 0 var(--line);border-bottom:0}
 /* riwayat transaksi: header kolom tetap terlihat saat halaman di-scroll */
 .trx-wrap{overflow:visible;margin:0}
@@ -4388,7 +4397,11 @@ function recipeListHTML(){
   if(q)l=l.filter(r=>((r.name||'')+' '+(r.type||'')).toLowerCase().includes(q));
   if(!l.length)return emptyBlock('search','Resep tidak ditemukan','Coba kata kunci lain.');
   const th=(t,c)=>`<th${c?` class="${c}"`:''}>${t}</th>`;
-  return `<div class="tbl-wrap inv-tbl"><table class="tbl rc-tbl" style="min-width:720px"><thead><tr>${th('Nama Menu')}${th('Jenis Resep','c')}${th('Porsi','c')}${th('Total Harga Bahan','c')}${th('Harga Per Porsi','c')}${th('Total Waktu','c')}</tr></thead><tbody>${l.map(r=>`<tr><td data-l="Nama Menu"><button type="button" class="link no-link rc-nm" style="white-space:normal;text-align:left" data-act="recipe-info" data-id="${esc(r.id)}" title="Klik 1x untuk info resep, klik 2x untuk mengubah"><b>${esc(r.name||'-')}</b></button></td><td class="c nowrap" data-l="Jenis Resep">${esc(r.type||'-')}</td><td class="c nowrap" data-l="Porsi">${+(+r.portions||0).toFixed(2)}</td><td class="c nowrap" data-l="Total Harga Bahan">${rp(+r.total||0)}</td><td class="c nowrap" data-l="Harga Per Porsi">${rp(rcPer(r))}</td><td class="c nowrap" data-l="Total Waktu">${esc(rcTime(r.minutes))}</td></tr>`).join('')}</tbody></table></div>`;
+  /* satu tabel per jenis resep; resep tanpa jenis ditaruh paling bawah */
+  const G=new Map();
+  l.forEach(r=>{const t=(r.type||'').trim(),k=t.toLowerCase();if(!G.has(k))G.set(k,{name:t||'Tanpa jenis',rows:[]});G.get(k).rows.push(r)});
+  const groups=[...G.entries()].sort((a,b)=>(!a[0]-!b[0])||a[0].localeCompare(b[0])).map(e=>e[1]);
+  return groups.map(g=>`<div class="rg-card"><h3 class="rg-title">${esc(g.name)}</h3><div class="tbl-wrap inv-tbl"><table class="tbl rc-tbl rg-tbl" aria-label="Resep ${esc(g.name)}" style="min-width:720px"><thead><tr>${th('Nama Menu')}${th('Porsi','c')}${th('Total Harga Bahan','c')}${th('Harga Per Porsi','c')}${th('Total Waktu','c')}</tr></thead><tbody>${g.rows.map(r=>`<tr><td data-l="Nama Menu"><button type="button" class="link no-link rc-nm" style="white-space:normal;text-align:left" data-act="recipe-info" data-id="${esc(r.id)}" title="Klik 1x untuk info resep, klik 2x untuk mengubah"><b>${esc(r.name||'-')}</b></button></td><td class="c nowrap" data-l="Porsi">${+(+r.portions||0).toFixed(2)}</td><td class="c nowrap" data-l="Total Harga Bahan">${rp(+r.total||0)}</td><td class="c nowrap" data-l="Harga Per Porsi">${rp(rcPer(r))}</td><td class="c nowrap" data-l="Total Waktu">${esc(rcTime(r.minutes))}</td></tr>`).join('')}</tbody></table></div></div>`).join('');
 }
 /* klik 1x nama resep -> pop up info ringkas (hanya baca, tanpa fitur ubah); klik 2x -> form ubah resep */
 function recipeInfoOpen(id){
@@ -4408,7 +4421,7 @@ function recipeInfoOpen(id){
 }
 function recipeView(){
   if(S.rcEdit)return recipeFormPage();
-  return `<section class="panel" role="tabpanel" aria-label="Resep"><div class="tools"><label class="search">${ico('search',18)}<input id="rcSearch" type="search" autocomplete="off" aria-label="Cari resep" title="Cari nama atau jenis resep" value="${esc(S.rcQ||'')}"></label><button class="btn primary sm" style="margin-left:auto" data-act="new-recipe">${ico('plus',16)}Resep</button></div><div id="rcList" style="margin-top:6px">${recipeListHTML()}</div></section>`;
+  return `<section class="panel rc-page" role="tabpanel" aria-label="Resep"><div class="tools"><label class="search">${ico('search',18)}<input id="rcSearch" type="search" autocomplete="off" aria-label="Cari resep" title="Cari nama atau jenis resep" value="${esc(S.rcQ||'')}"></label><button class="btn primary sm" style="margin-left:auto" data-act="new-recipe">${ico('plus',16)}Resep</button></div><div id="rcList" style="margin-top:6px">${recipeListHTML()}</div></section>`;
 }
 /* ---- Bahan produk (bahan dari Persediaan + Sub-Resep) ---- */
 const rcQty=x=>parseFloat(x.qty)||0;
@@ -4455,9 +4468,19 @@ document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.c
 function rcStepHTML(){
   const L=S.rcSteps||[];
   const inp='height:38px;padding:0 8px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--card,#fff);color:inherit';
-  const rows=L.map((x,i)=>`<tr><td data-l="Langkah"><input type="text" class="rc-st" data-i="${i}" data-f="text" maxlength="200" autocomplete="off" value="${esc(x.text||'')}" aria-label="Langkah ${i+1}" style="width:100%;min-width:180px;${inp}"></td><td class="c nowrap" data-l="Waktu (menit)"><input type="number" step="any" min="0" class="rc-st" data-i="${i}" data-f="min" inputmode="decimal" value="${x.min??''}" placeholder="menit" aria-label="Waktu (menit)" style="width:96px;text-align:center;${inp}"></td><td class="c" data-l="Hapus"><button type="button" class="icon-btn" data-act="rc-step-del" data-i="${i}" aria-label="Hapus langkah">${ico('trash',18)}</button></td></tr>`).join('');
-  return `<div class="tbl-wrap"><table class="tbl tbl-m rc-stbl" style="min-width:420px"><thead><tr><th>Langkah</th><th class="c">Waktu (menit)</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="3" class="muted">Belum ada langkah.</td></tr>'}</tbody></table></div><div class="tools" style="margin-top:10px"><button type="button" class="btn sm" data-act="rc-step-add">${ico('plus',16)}Tambah langkah</button></div>`;
+  const rows=L.map((x,i)=>`<tr><td class="c rc-no" data-l="No"><input type="text" class="rc-nomor" data-i="${i}" inputmode="numeric" maxlength="3" autocomplete="off" value="${i+1}" aria-label="Nomor urutan langkah ${i+1}" title="Ubah angka untuk memindahkan langkah" style="width:44px;padding:0;text-align:center;${inp}"></td><td data-l="Langkah"><input type="text" class="rc-st" data-i="${i}" data-f="text" maxlength="200" autocomplete="off" value="${esc(x.text||'')}" aria-label="Langkah ${i+1}" style="width:100%;min-width:180px;${inp}"></td><td class="c nowrap" data-l="Waktu (menit)"><input type="number" step="any" min="0" class="rc-st" data-i="${i}" data-f="min" inputmode="decimal" value="${x.min??''}" aria-label="Waktu (menit)" style="width:96px;text-align:center;${inp}"></td><td class="c" data-l="Hapus"><button type="button" class="icon-btn" data-act="rc-step-del" data-i="${i}" aria-label="Hapus langkah">${ico('trash',18)}</button></td></tr>`).join('');
+  return `<div class="tbl-wrap"><table class="tbl tbl-m rc-stbl" style="min-width:420px"><thead><tr><th class="c" style="width:68px">No</th><th>Langkah</th><th class="c">Waktu (menit)</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="4" class="muted">Belum ada langkah.</td></tr>'}</tbody></table></div><div class="tools" style="margin-top:10px"><button type="button" class="btn sm" data-act="rc-step-add">${ico('plus',16)}Tambah langkah</button></div>`;
 }
+/* ketik nomor baru -> langkah pindah ke urutan itu, nomor lain menyesuaikan */
+function rcStepMove(from,val){
+  const L=S.rcSteps||[];if(!L[from])return;
+  const n=parseInt(val,10),to=n>0?Math.min(n,L.length)-1:from;
+  if(to!==from)L.splice(to,0,L.splice(from,1)[0]);
+  rcStepRender();
+}
+document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('rc-nomor'))rcStepMove(+t.dataset.i,t.value)});
+document.addEventListener('focusin',e=>{const t=e.target;if(t.classList&&t.classList.contains('rc-nomor'))t.select()});
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.classList&&t.classList.contains('rc-nomor')){e.preventDefault();t.blur()}});
 const rcStepMin=()=>(S.rcSteps||[]).reduce((a,x)=>a+(parseFloat(x.min)||0),0);
 function rcMinSync(){const o=$('#rcMin');if(o){const m=rcStepMin();o.value=m>0?+m.toFixed(2):''}}
 function rcProdItem(rid){return S.items.find(i=>i.recipeId===rid||i.id==='rc_'+rid)}
